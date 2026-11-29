@@ -4,20 +4,27 @@ import { type RecipeEntry } from "./data/recipes";
 import RecipeBrowser from "./recipe-browser.tsx";
 import { getAllRecipesFromSupabase } from "./data/supabase-recipes";
 import { auth0 } from "../utils/auth0/server";
+import { isOwner } from "../utils/auth0/is-owner";
 
 export const instant = false;
 
 export default async function Home() {
   const recipeEntries: RecipeEntry[] = await getAllRecipesFromSupabase();
-  
+
   const session = await auth0.getSession();
   const isSignedIn = Boolean(session?.user);
+  const isRecipeBookOwner = await isOwner();
 
   return (
     <main className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>The Recipe Book</p>
         <h1 className={styles.heading}>Recipes</h1>
+        {isRecipeBookOwner && (
+          <Link className={styles.createLink} href="/new-recipe">
+            Create
+          </Link>
+        )}
       </header>
 
       <RecipeBrowser recipeEntries={recipeEntries}/>

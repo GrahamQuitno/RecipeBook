@@ -1,0 +1,122 @@
+.form {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100% - 2rem, 48rem);
+  margin: 2rem auto;
+  color: var(--color-forest);
+}
+
+.form > label,
+.form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 650;
+}
+
+.form > input,
+.form input,
+.form textarea {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.65rem;
+  background: var(--color-surface);
+  padding: 0.75rem 0.85rem;
+  color: var(--color-forest);
+  font: inherit;
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible {
+  outline: 3px solid rgb(var(--color-forest-rgb) / 18%);
+  outline-offset: 1px;
+}
+
+.form section {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgb(var(--color-forest-rgb) / 6%);
+}
+
+.form section h2 {
+  color: var(--color-forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.form fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  background: var(--color-surface-muted);
+  padding: 1rem;
+}
+
+.form legend {
+  padding: 0 0.4rem;
+  color: var(--color-terracotta-dark);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.form button {
+  width: fit-content;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.form section > button {
+  border: 1px solid var(--color-forest);
+  background: transparent;
+  color: var(--color-forest);
+}
+
+.form section > button:hover {
+  background: rgb(var(--color-forest-rgb) / 8%);
+}
+
+.form fieldset > button {
+  border: 0;
+  background: transparent;
+  color: var(--color-terracotta-dark);
+  padding-inline: 0.35rem;
+}
+
+.form > button[type="submit"] {
+  border: 1px solid var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-surface);
+}
+
+.form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.form a {
+  width: fit-content;
+  color: var(--color-forest);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.form button:focus-visible,
+.form a:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+}

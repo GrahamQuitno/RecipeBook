@@ -10,3 +10,4 @@
 - Simplify backend calls to supabase. For example, the home page creates a recipe object for every recipe, but all we need is every recipe name with its slug, tags, and ingredient names. We don't need things like the instructions or the ingredient info beyond the name.
 - Change practices to work better at scale, with many many recipes. Current practices work fine because there's only a few recipes, but as more and more recipes get added, these methods will begin to slow down more than other methods.
 - Make the website loading faster. Since switching to the database, page loading has been taking longer because they wait to get back the call the the database first. Finding a way around this will probably involve streaming or caching.
+- Change keys in recipe-form.tsx to use distinct id's instead of indexes, to help React tell the difference between them after removing an element. Not sure if this is a problem worth investigating.

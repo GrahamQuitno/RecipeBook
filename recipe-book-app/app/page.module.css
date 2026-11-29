@@ -99,6 +99,16 @@
   text-transform: capitalize;
 }
 
+.createLink {
+  display: inline-block;
+  border-radius: 100rem;
+  background: var(--color-forest);
+  padding: 0.6rem 1rem;
+  color: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* Updated properties for when the screen gets too narrow */
 @media (max-width: 40rem) {
   .recipeCard {
