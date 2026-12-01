@@ -2,7 +2,7 @@
 import styles from "./page.module.css";
 import Link from "next/link";
 import Search from "./search.tsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type RecipeEntry } from "./data/recipes";
 
 type RecipeBrowserProps = {
@@ -10,18 +10,20 @@ type RecipeBrowserProps = {
 };
 
 export default function RecipeBrowser({ recipeEntries }: RecipeBrowserProps) {
+  // Keeps track of the recipes being displayed
   const [matchingRecipes, setMatchingRecipes] = useState<RecipeEntry[]>(
     recipeEntries
   );
 
-  function filterRecipes(recipeList: RecipeEntry[]) {
-    setMatchingRecipes(recipeList);
-  }
+  // Every time the recipe list changes, change the displayed recipes to match.
+  useEffect(() => {
+    setMatchingRecipes(recipeEntries);
+  }, [recipeEntries]);
 
   return (
     <>
       <div className={styles.searchAndList}>
-        <Search recipeEntries={recipeEntries} filterRecipes={filterRecipes}/>
+        <Search recipeEntries={recipeEntries} filterRecipes={setMatchingRecipes}/>
 
         {matchingRecipes.length > 0 ? (
           <ul className={styles.recipeList}>

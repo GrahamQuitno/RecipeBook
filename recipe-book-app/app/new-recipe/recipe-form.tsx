@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import styles from "./recipe-form.module.css";
 import { type Ingredient } from "../data/recipes.ts";
+import { createRecipe } from "./action";
 
 export default function RecipeForm() {
   const [tags, setTags] = useState<string[]>([""]);
@@ -44,7 +45,7 @@ export default function RecipeForm() {
   }
   function updateIngredientAmount(index: number, value: string) {
     const updated = [...ingredients];
-    updated[index] = { ...updated[index], amount: value };
+    updated[index] = { ...updated[index], amount: Number(value) };
     setIngredients(updated);
   }
   function updateIngredientUnit(index: number, value: string) {
@@ -79,7 +80,7 @@ export default function RecipeForm() {
 
   return (
     <>
-      <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
+      <form action={createRecipe} className={styles.form}>
         <section>
           <h2>Title</h2>
           <input 
@@ -116,7 +117,7 @@ export default function RecipeForm() {
             <fieldset key={index}>
               <legend>Ingredient {index + 1}</legend>
 
-              <label>Amount</label>
+              <label htmlFor={`ingredient-amount-${index}`}>Amount</label>
               <input
                 type="number"
                 step="any"
@@ -126,7 +127,7 @@ export default function RecipeForm() {
                 onChange={(event) => updateIngredientAmount(index, event.target.value)}
               />
 
-              <label>Unit</label>
+              <label htmlFor={`ingredient-unit-${index}`}>Unit</label>
               <input
                 type="text"
                 name={`ingredient-unit-${index}`} 
@@ -135,7 +136,7 @@ export default function RecipeForm() {
                 onChange={(event) => updateIngredientUnit(index, event.target.value)}
               />
 
-              <label>Preparation</label>
+              <label htmlFor={`ingredient-preparation-${index}`}>Preparation</label>
               <input
                 type="text"
                 name={`ingredient-preparation-${index}`} 
@@ -144,7 +145,7 @@ export default function RecipeForm() {
                 onChange={(event) => updateIngredientPreparation(index, event.target.value)}
               />
 
-              <label htmlFor="name">Name</label>
+              <label htmlFor={`ingredient-name-${index}`}>Name</label>
               <input
                 type="text"
                 name={`ingredient-name-${index}`} 
@@ -184,8 +185,8 @@ export default function RecipeForm() {
           </button>
         </section>
 
-        <button type="submit" disabled>
-          Save (not connected yet)
+        <button type="submit">
+          Save
         </button>
         <Link href="/">Cancel</Link>
       </form>

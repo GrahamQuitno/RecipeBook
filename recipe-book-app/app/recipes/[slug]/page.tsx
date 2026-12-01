@@ -34,7 +34,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
     <main className={styles.page}>
       <article className={styles.container}>
         <header className={styles.header}>
-          <Link className={styles.backLink} href="/">← All recipes</Link>
+          <Link prefetch={false} className={styles.backLink} href="/">← All recipes</Link>
           <p className={styles.eyebrow}>The Recipe Book</p>
           <h1 className={styles.title}>{currentRecipe.title}</h1>
           <ul className={styles.tags}>

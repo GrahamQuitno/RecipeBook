@@ -5,6 +5,7 @@ import RecipeForm from "./recipe-form.tsx";
 export const instant = false;
 
 export default async function NewRecipePage() {
+  // Currently only the owner can create new recipes
   if (!(await isOwner())) {
     notFound();
   }

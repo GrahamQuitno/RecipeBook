@@ -9,8 +9,10 @@ import { isOwner } from "../utils/auth0/is-owner";
 export const instant = false;
 
 export default async function Home() {
+  // Get all of the recipes from the database
   const recipeEntries: RecipeEntry[] = await getAllRecipesFromSupabase();
 
+  // Get permissions from the authenticator
   const session = await auth0.getSession();
   const isSignedIn = Boolean(session?.user);
   const isRecipeBookOwner = await isOwner();

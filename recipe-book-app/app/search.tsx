@@ -53,8 +53,6 @@ type SearchProps = {
 };
 
 export default function Search({ recipeEntries, filterRecipes }: SearchProps) {
-  // Crude way to acquire the tags and ingredients
-  // In the future, I want to acquire them from the tag table and ingredient table, rather than processing data from the ingredient table
   const allTags = [
     ...new Set(recipeEntries.flatMap(([, recipe]) => recipe.tags)),
   ];
