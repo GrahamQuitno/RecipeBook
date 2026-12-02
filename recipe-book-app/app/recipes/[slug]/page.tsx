@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import styles from "./page.module.css";
 import Link from "next/link";
-import IngredientInfo from "./ingredient-info.tsx";
-import { getRecipeFromSupabase } from "../../data/supabase-recipes.ts";
+import IngredientInfo from "./ingredient-info";
+import { getRecipeFromSupabase } from "../../data/supabase-recipes";
 import { auth0 } from "../../../utils/auth0/server";
 import { createSupabaseServerClient } from "../../../utils/supabase/server";
 
@@ -24,15 +24,16 @@ type RecipePageProps = {
 };
 
 export default async function RecipePage({ params }: RecipePageProps) {
+  // Get the recipe using the URL info
   const { slug } = await params;
   const currentRecipe = await getRecipeFromSupabase(slug);
-
-  const session = await auth0.getSession();
-  const isSignedIn = Boolean(session?.user);
-
   if (!currentRecipe) {
     notFound();
   }
+
+  // Get permissions from the authenticator
+  const session = await auth0.getSession();
+  const isSignedIn = Boolean(session?.user);
 
   return (
     <main className={styles.page}>
@@ -68,8 +69,20 @@ export default async function RecipePage({ params }: RecipePageProps) {
 
       <footer>
         {
-          isSignedIn ? <a href="/auth/logout">Sign Out</a>
-          : <a href="/auth/login">Owner Sign In</a>
+          isSignedIn ? 
+          <a
+            className={`${styles.authButton} ${styles.signOutButton}`}
+            href="/auth/logout"
+          >
+            Sign Out
+          </a>
+          :
+          <a
+            className={`${styles.authButton} ${styles.signInButton}`}
+            href="/auth/login?prompt=login"
+          >
+            Owner Sign In
+          </a>
         }
       </footer>
     </main>

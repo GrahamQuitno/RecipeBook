@@ -3,11 +3,12 @@ import { useState } from "react";
 import { type Recipe, ingredientToString } from "../../data/recipe-type";
 import styles from "./ingredient-info.module.css";
 
-type ChildProps = {
+type IngredientInfoProps = {
   currentRecipe: Recipe;
 };
 
-export default function IngredientInfo({ currentRecipe }: ChildProps) {
+export default function IngredientInfo({ currentRecipe }: IngredientInfoProps) {
+  // Keeps track of how much to scale ingredients
   const [scale, setScale] = useState(1);
 
   return (

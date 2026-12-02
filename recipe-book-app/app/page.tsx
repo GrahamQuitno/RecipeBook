@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 import Link from "next/link";
 import { type RecipeEntry } from "./data/recipe-type";
-import RecipeBrowser from "./recipe-browser.tsx";
+import RecipeBrowser from "./recipe-browser";
 import { getAllRecipesFromSupabase } from "./data/supabase-recipes";
 import { auth0 } from "../utils/auth0/server";
 import { isOwner } from "../utils/auth0/is-owner";
@@ -12,7 +12,7 @@ export default async function Home() {
   // Get all of the recipes from the database
   const recipeEntries: RecipeEntry[] = await getAllRecipesFromSupabase();
 
-  // Get permissions from the authenticator
+  // Get user permissions from the authenticator
   const session = await auth0.getSession();
   const isSignedIn = Boolean(session?.user);
   const isRecipeBookOwner = await isOwner();
@@ -33,8 +33,20 @@ export default async function Home() {
 
       <footer>
         {
-          isSignedIn ? <a href="/auth/logout">Sign Out</a>
-          : <a href="/auth/login">Owner Sign In</a>
+          isSignedIn ? 
+          <a
+            className={`${styles.authButton} ${styles.signOutButton}`}
+            href="/auth/logout"
+          >
+            Sign Out
+          </a>
+          :
+          <a
+            className={`${styles.authButton} ${styles.signInButton}`}
+            href="/auth/login?prompt=login"
+          >
+            Owner Sign In
+          </a>
         }
       </footer>
     </main>

@@ -11,7 +11,7 @@
 }
 
 .header {
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 .backLink {
@@ -24,7 +24,7 @@
 }
 
 .eyebrow {
-  margin: 0 0 0.5rem;
+  margin-bottom: 0.5rem;
   color: var(--color-terracotta);
   font-size: 0.8rem;
   font-weight: 700;
@@ -39,7 +39,7 @@
 }
 
 .title {
-  margin: 0 0 1rem;
+  margin-bottom: 1rem;
   font-size: clamp(2.5rem, 8vw, 4rem);
   line-height: 1.1;
 }
@@ -65,7 +65,7 @@
 }
 
 .sectionTitle {
-  margin: 0 0 1rem;
+  margin-bottom: 1rem;
   font-size: 1.75rem;
 }
 

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { isOwner } from "../../utils/auth0/is-owner";
-import RecipeForm from "./recipe-form.tsx";
+import RecipeForm from "./recipe-form";
 
 export const instant = false;
 

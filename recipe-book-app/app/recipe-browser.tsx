@@ -1,7 +1,7 @@
 "use client";
-import styles from "./page.module.css";
+import styles from "./recipe-browser.module.css";
 import Link from "next/link";
-import Search from "./search.tsx";
+import Search from "./search";
 import { useEffect, useState } from "react";
 import { type RecipeEntry } from "./data/recipe-type";
 
