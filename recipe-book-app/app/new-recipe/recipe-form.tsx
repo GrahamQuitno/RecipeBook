@@ -185,6 +185,25 @@ export default function RecipeForm() {
           </button>
         </section>
 
+        <section>
+          <h2>Photo</h2>
+
+          <label htmlFor="photo">Recipe photo</label>
+          <input
+            id="photo"
+            name="photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          />
+
+          <label htmlFor="photoAlt">Photo description</label>
+          <input
+            id="photoAlt"
+            name="photoAlt"
+            type="text"
+          />
+        </section>
+
         <button type="submit">
           Save
         </button>

@@ -120,3 +120,32 @@
   outline: 3px solid var(--color-terracotta);
   outline-offset: 3px;
 }
+
+.form input[type="file"] {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 0.8rem;
+  background: var(--color-surface-muted);
+  padding: 0.55rem;
+  cursor: pointer;
+}
+
+.form input[type="file"]::file-selector-button {
+  margin-right: 0.8rem;
+  border: 0;
+  border-radius: 100rem;
+  background: var(--color-forest);
+  padding: 0.65rem 1rem;
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.form input[type="file"]::file-selector-button:hover {
+  background: var(--color-forest-hover);
+}
+
+.form input[type="file"]:focus-visible {
+  outline: 3px solid rgb(var(--color-forest-rgb) / 18%);
+  outline-offset: 2px;
+}

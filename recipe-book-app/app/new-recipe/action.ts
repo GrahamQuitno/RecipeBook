@@ -36,6 +36,39 @@ export async function createRecipe(formData: FormData) {
     throw new Error("Missing recipe title.");
   }
 
+  const photoValue = formData.get("photo");
+
+  if (photoValue !== null && !(photoValue instanceof File)) {
+    throw new Error("Invalid photo upload.");
+  }
+
+  const photo =
+    photoValue instanceof File && photoValue.size > 0
+      ? photoValue
+      : null;
+
+  const photoAlt = getText(formData, "photoAlt");
+
+  const extensions: Record<string, string> = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+  };
+
+  const photoExtension = photo ? extensions[photo.type] : undefined;
+
+  if (photo && !photoExtension) {
+    throw new Error("Choose a JPEG, PNG, or WebP image.");
+  }
+
+  if (photo && photo.size > 800 * 1024) {
+    throw new Error("The photo must be 800 KB or smaller.");
+  }
+
+  if (photo && !photoAlt) {
+    throw new Error("Add a description for the photo.");
+  }
+
   const tags = getIndexes(formData, /^tag-(\d+)$/)
     .map((index) => getText(formData, `tag-${index}`))
     .filter(Boolean);
@@ -63,15 +96,44 @@ export async function createRecipe(formData: FormData) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+  const photoPath =
+    photo && photoExtension
+      ? `${recipeId}/recipe.${photoExtension}`
+      : null;
+
+  if (photo && photoPath) {
+    const { error: uploadError } = await supabase.storage
+      .from("recipe-photos")
+      .upload(photoPath, photo, {
+        contentType: photo.type,
+        upsert: false,
+      });
+
+    if (uploadError) {
+      throw new Error(`Could not upload photo: ${uploadError.message}`);
+    }
+  }
+
   const { error } = await supabase.from("recipes").insert({
     id: recipeId,
     slug,
     title: cleanTitle,
     created_at: now,
     updated_at: now,
+    photo_path: photoPath,
+    photo_alt: photo ? photoAlt : null,
   });
 
   if (error) {
+    if (photoPath) {
+      const { error: cleanupError } = await supabase.storage
+        .from("recipe-photos")
+        .remove([photoPath]);
+
+      if (cleanupError) {
+        console.error("Could not clean up the uploaded photo:", cleanupError);
+      }
+    }
     throw new Error(`Could not create recipe: ${error.message}`);
   }
 
