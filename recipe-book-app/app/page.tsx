@@ -1,6 +1,6 @@
 import styles from "./page.module.css";
 import Link from "next/link";
-import { type RecipeEntry } from "./data/recipes";
+import { type RecipeEntry } from "./data/recipe-type";
 import RecipeBrowser from "./recipe-browser.tsx";
 import { getAllRecipesFromSupabase } from "./data/supabase-recipes";
 import { auth0 } from "../utils/auth0/server";

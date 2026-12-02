@@ -4,15 +4,19 @@ import Link from "next/link";
 import IngredientInfo from "./ingredient-info.tsx";
 import { getRecipeFromSupabase } from "../../data/supabase-recipes.ts";
 import { auth0 } from "../../../utils/auth0/server";
+import { createSupabaseServerClient } from "../../../utils/supabase/server";
 
 export const instant = false;
 
-export function generateStaticParams() {
-  return [
-    { slug: "blueberry-muffins" },
-    { slug: "lemon-pasta" },
-    { slug: "tomato-soup" },
-  ];
+export async function generateStaticParams() {
+  const supabase = createSupabaseServerClient();
+  const { data, error } = await supabase.from("recipes").select("slug");
+
+  if (error) {
+    throw new Error(`Could not load recipe slugs: ${error.message}`);
+  }
+
+  return data;
 }
 
 type RecipePageProps = {

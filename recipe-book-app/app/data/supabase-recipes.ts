@@ -1,6 +1,6 @@
 import "server-only";
 import { createSupabaseServerClient } from "../../utils/supabase/server.ts";
-import { type Recipe, type RecipeEntry } from "./recipes.ts";
+import { type Recipe, type RecipeEntry } from "./recipe-type";
 
 function getTagNames(relation: unknown): string[] {
   const rows: unknown[] = Array.isArray(relation)

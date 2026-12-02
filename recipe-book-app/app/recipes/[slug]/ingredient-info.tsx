@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ingredientToString } from "../../data/recipes.ts";
-import { type Recipe } from "../../data/recipes.ts";
+import { type Recipe, ingredientToString } from "../../data/recipe-type";
 import styles from "./ingredient-info.module.css";
 
 type ChildProps = {

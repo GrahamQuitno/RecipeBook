@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import styles from "./recipe-form.module.css";
-import { type Ingredient } from "../data/recipes.ts";
+import { type Ingredient } from "../data/recipe-type";
 import { createRecipe } from "./action";
 
 export default function RecipeForm() {

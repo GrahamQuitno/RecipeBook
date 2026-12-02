@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 import Link from "next/link";
 import Search from "./search.tsx";
 import { useEffect, useState } from "react";
-import { type RecipeEntry } from "./data/recipes";
+import { type RecipeEntry } from "./data/recipe-type";
 
 type RecipeBrowserProps = {
   recipeEntries: RecipeEntry[];

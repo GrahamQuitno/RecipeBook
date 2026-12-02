@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./search.module.css";
-import { type RecipeEntry } from "./data/recipes.ts";
+import { type RecipeEntry } from "./data/recipe-type";
 
 function filterByTitleKeywords(recipeEntries: RecipeEntry[], query: string): RecipeEntry[] {
   const keywords = query
