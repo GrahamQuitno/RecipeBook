@@ -142,3 +142,15 @@
   transform: translateY(1px);
 }
 
+.photoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-placeholder);
+}
+
+.recipePhoto {
+  object-fit: cover;
+}

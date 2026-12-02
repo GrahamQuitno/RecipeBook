@@ -21,6 +21,8 @@ export type Recipe = {
   tags: string[];
   ingredients: Ingredient[];
   instructions: string[];
+  photoUrl?: string | null;
+  photoAlt?: string | null;
 };
 
 export type RecipeEntry = [slug: string, recipe: Recipe];

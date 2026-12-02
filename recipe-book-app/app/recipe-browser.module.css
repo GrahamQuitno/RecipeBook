@@ -72,6 +72,18 @@
   text-transform: capitalize;
 }
 
+.photoFrame {
+  position: relative;
+  flex: 0 0 12rem;
+  height: 12rem;
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.recipePhoto {
+  object-fit: cover;
+}
+
 /* Updated properties for when the screen gets too narrow */
 @media (max-width: 40rem) {
   .recipeCard {

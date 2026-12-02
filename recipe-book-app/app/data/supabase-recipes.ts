@@ -26,6 +26,8 @@ export async function getAllRecipesFromSupabase(): Promise<RecipeEntry[]> {
     .select(`
       slug,
       title,
+      photo_path,
+      photo_alt,
       ingredients (
         sort_order,
         amount,
@@ -69,6 +71,12 @@ export async function getAllRecipesFromSupabase(): Promise<RecipeEntry[]> {
           : { preparation: ingredient.preparation }),
       })),
       instructions: row.instructions.map((step) => step.instruction),
+      photoUrl: row.photo_path
+        ? supabase.storage
+            .from("recipe-photos")
+            .getPublicUrl(row.photo_path).data.publicUrl
+        : null,
+      photoAlt: row.photo_alt,
     },
   ]);
 }
@@ -80,6 +88,8 @@ export async function getRecipeFromSupabase(slug: string): Promise<Recipe |  nul
     .from("recipes")
     .select(`
       title,
+      photo_path,
+      photo_alt,
       ingredients (
         sort_order,
         amount,
@@ -122,5 +132,11 @@ export async function getRecipeFromSupabase(slug: string): Promise<Recipe |  nul
         : { preparation: ingredient.preparation }),
     })),
     instructions: data.instructions.map((step) => step.instruction),
+    photoUrl: data.photo_path
+      ? supabase.storage
+          .from("recipe-photos")
+          .getPublicUrl(data.photo_path).data.publicUrl
+      : null,
+    photoAlt: data.photo_alt,
   };
 }

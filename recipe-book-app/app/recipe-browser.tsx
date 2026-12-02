@@ -4,6 +4,7 @@ import Link from "next/link";
 import Search from "./search";
 import { useEffect, useState } from "react";
 import { type RecipeEntry } from "./data/recipe-type";
+import Image from "next/image";
 
 type RecipeBrowserProps = {
   recipeEntries: RecipeEntry[];
@@ -31,9 +32,21 @@ export default function RecipeBrowser({ recipeEntries }: RecipeBrowserProps) {
               <li key={id}>
                 <Link className={styles.recipeLink} href={`/recipes/${id}`}>
                   <article className={styles.recipeCard}>
-                    <div className={styles.photoPlaceholder}>
-                      Photo coming soon
-                    </div>
+                    {recipe.photoUrl ? (
+                      <div className={styles.photoFrame}>
+                        <Image
+                          src={recipe.photoUrl}
+                          alt={recipe.photoAlt ?? recipe.title}
+                          fill
+                          sizes="(max-width: 42rem) 100vw, 42rem"
+                          className={styles.recipePhoto}
+                        />
+                      </div>
+                    ) : (
+                      <div className={styles.photoPlaceholder}>
+                        Photo coming soon
+                      </div>
+                    )}
 
                     <div className={styles.recipeInfo}>
                       <h2 className={styles.recipeTitle}>{recipe.title}</h2>

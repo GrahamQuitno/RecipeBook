@@ -5,6 +5,7 @@ import IngredientInfo from "./ingredient-info";
 import { getRecipeFromSupabase } from "../../data/supabase-recipes";
 import { auth0 } from "../../../utils/auth0/server";
 import { createSupabaseServerClient } from "../../../utils/supabase/server";
+import Image from "next/image";
 
 export const instant = false;
 
@@ -62,9 +63,21 @@ export default async function RecipePage({ params }: RecipePageProps) {
           </ol>
         </section>
 
-        <div className={styles.photoPlaceholder}>
-          Photo coming soon
-        </div>
+        {currentRecipe.photoUrl ? (
+          <div className={styles.photoFrame}>
+            <Image
+              src={currentRecipe.photoUrl}
+              alt={currentRecipe.photoAlt ?? currentRecipe.title}
+              fill
+              sizes="(max-width: 42rem) 100vw, 42rem"
+              className={styles.recipePhoto}
+            />
+          </div>
+        ) : (
+          <div className={styles.photoPlaceholder}>
+            Photo coming soon
+          </div>
+        )}
       </article>
 
       <footer className={styles.authFooter}>
