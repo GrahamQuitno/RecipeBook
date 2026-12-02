@@ -67,7 +67,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
         </div>
       </article>
 
-      <footer>
+      <footer className={styles.authFooter}>
         {
           isSignedIn ? 
           <a

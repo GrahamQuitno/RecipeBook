@@ -31,7 +31,7 @@ export default async function Home() {
 
       <RecipeBrowser recipeEntries={recipeEntries}/>
 
-      <footer>
+      <footer className={styles.authFooter}>
         {
           isSignedIn ? 
           <a

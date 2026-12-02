@@ -93,3 +93,52 @@
     padding-top: 1.5rem;
   }
 }
+
+.authFooter {
+  margin-top: 3rem;
+}
+
+.authButton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 100rem;
+  padding: 0.65rem 1.1rem;
+  font: inherit;
+  font-weight: 650;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.signInButton {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-surface);
+}
+
+.signInButton:hover {
+  border-color: var(--color-forest-hover);
+  background: var(--color-forest-hover);
+}
+
+.signOutButton {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-forest);
+}
+
+.signOutButton:hover {
+  border-color: var(--color-terracotta);
+  background: var(--color-tag-background);
+  color: var(--color-terracotta-dark);
+}
+
+.authButton:active {
+  transform: translateY(1px);
+}
+
