@@ -12,3 +12,4 @@
 - Make the website loading faster. Since switching to the database, page loading has been taking longer because they wait to get back the call the the database first. Finding a way around this will probably involve streaming or caching.
 - Change keys in recipe-form.tsx to use distinct id's instead of indexes, to help React tell the difference between them after removing an element. Not sure if this is a problem worth investigating.
 - Tags should be case insensitive. Need to update the tables and processing text from the form.
+- Standardize CSS styles. Rather than recreating the same thing in multiple CSS style sheets, create shared elements that multiple style sheets can use (like for buttons).

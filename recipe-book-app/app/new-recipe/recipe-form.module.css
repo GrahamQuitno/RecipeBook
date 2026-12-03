@@ -1,38 +1,32 @@
 .form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
   width: min(100% - 2rem, 48rem);
   margin: 2rem auto;
-  color: var(--color-forest);
 }
 
-.form > label,
 .form label {
   display: block;
-  margin-bottom: 0.4rem;
   font-weight: 650;
 }
 
-.form > input,
-.form input,
-.form textarea {
+.form input {
   width: 100%;
   border: 1px solid var(--color-border-strong);
   border-radius: 0.65rem;
   background: var(--color-surface);
   padding: 0.75rem 0.85rem;
   color: var(--color-forest);
-  font: inherit;
 }
 
-.form input:focus-visible,
-.form textarea:focus-visible {
+.form input:focus-visible {
   outline: 3px solid rgb(var(--color-forest-rgb) / 18%);
-  outline-offset: 1px;
 }
 
 .form section {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
@@ -51,7 +45,6 @@
 .form fieldset {
   display: grid;
   gap: 0.75rem;
-  min-width: 0;
   border: 1px solid var(--color-border);
   border-radius: 0.8rem;
   background: var(--color-surface-muted);
@@ -65,11 +58,6 @@
   font-size: 1.2rem;
 }
 
-.form textarea {
-  min-height: 7rem;
-  resize: vertical;
-}
-
 .form button {
   width: fit-content;
   min-height: 2.75rem;
@@ -80,13 +68,13 @@
   cursor: pointer;
 }
 
-.form section > button {
+.addButton {
   border: 1px solid var(--color-forest);
   background: transparent;
   color: var(--color-forest);
 }
 
-.form section > button:hover {
+.addButton:hover {
   background: rgb(var(--color-forest-rgb) / 8%);
 }
 
@@ -97,7 +85,7 @@
   padding-inline: 0.35rem;
 }
 
-.form > button[type="submit"] {
+.submitButton {
   border: 1px solid var(--color-forest);
   background: var(--color-forest);
   color: var(--color-surface);

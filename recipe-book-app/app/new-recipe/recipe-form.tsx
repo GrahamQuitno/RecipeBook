@@ -5,6 +5,21 @@ import { useRef, useState } from "react";
 import styles from "./recipe-form.module.css";
 import { type Ingredient } from "../data/recipe-type";
 import { createRecipe } from "./action";
+import { useFormStatus } from "react-dom";
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      className={styles.submitButton}
+      type="submit"
+      disabled={pending}
+    >
+      {pending ? "Saving…" : "Submit"}
+    </button>
+  );
+}
 
 export default function RecipeForm() {
   const [tags, setTags] = useState<string[]>([""]);
@@ -117,7 +132,7 @@ export default function RecipeForm() {
               </button>
             </fieldset>
           ))}
-          <button type="button" onClick={addTag}>
+          <button className={styles.addButton} type="button" onClick={addTag}>
             Add
           </button>
         </section>
@@ -173,7 +188,7 @@ export default function RecipeForm() {
               </button>
             </fieldset>
           ))}
-          <button type="button" onClick={addIngredient}>
+          <button className={styles.addButton} type="button" onClick={addIngredient}>
             Add
           </button>
         </section>
@@ -196,7 +211,7 @@ export default function RecipeForm() {
               </button>
             </fieldset>
           ))}
-          <button type="button" onClick={addInstruction}>
+          <button className={styles.addButton} type="button" onClick={addInstruction}>
             Add
           </button>
         </section>
@@ -221,9 +236,7 @@ export default function RecipeForm() {
           />
         </section>
 
-        <button type="submit">
-          Save
-        </button>
+        <SubmitButton />
         <Link href="/" onClick={clearForm}>Cancel</Link>
       </form>
     </>
