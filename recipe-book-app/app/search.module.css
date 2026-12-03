@@ -154,3 +154,7 @@
 .searchForm > button[type="submit"]:hover {
   background: var(--color-forest-hover);
 }
+
+.tagCheckbox{
+  text-transform: capitalize;
+}

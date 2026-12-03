@@ -172,7 +172,7 @@ export async function createRecipe(formData: FormData) {
     }
   }
 
-  const uniqueTagNames = [...new Set(tags)];
+  const uniqueTagNames = [...new Set(tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean))];
 
   if (uniqueTagNames.length > 0) {
     const { data: tagRows, error: tagsError } = await supabase

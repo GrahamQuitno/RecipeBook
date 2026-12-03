@@ -128,7 +128,7 @@ export default function Search({ recipeEntries, filterRecipes }: SearchProps) {
           <fieldset>
             <legend>Available tags</legend>
             {visibleTags.map((tag) => (
-              <label key={tag}>
+              <label key={tag} className={styles.tagCheckbox}>
                 <input
                   type="checkbox"
                   checked={selectedTags.includes(tag)}
