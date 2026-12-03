@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./recipe-form.module.css";
 import { type Ingredient } from "../data/recipe-type";
 import { createRecipe } from "./action";
@@ -15,6 +15,15 @@ export default function RecipeForm() {
     name: "",
   }]);
   const [instructions, setInstructions] = useState<string[]>([""]);
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  function clearForm() {
+    formRef.current?.reset();
+    setTags([""]);
+    setIngredients([{ amount: 0, unit: "", preparation: "", name: "" }]);
+    setInstructions([""]);
+  }
 
   function addTag() {
     setTags([...tags, ""]);
@@ -80,7 +89,7 @@ export default function RecipeForm() {
 
   return (
     <>
-      <form action={createRecipe} className={styles.form}>
+      <form ref={formRef} action={createRecipe} className={styles.form}>
         <section>
           <h2>Title</h2>
           <input 
@@ -207,7 +216,7 @@ export default function RecipeForm() {
         <button type="submit">
           Save
         </button>
-        <Link href="/">Cancel</Link>
+        <Link href="/" onClick={clearForm}>Cancel</Link>
       </form>
     </>
   );
