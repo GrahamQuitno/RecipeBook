@@ -149,3 +149,8 @@
   outline: 3px solid rgb(var(--color-forest-rgb) / 18%);
   outline-offset: 2px;
 }
+
+.form input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.5;
+}

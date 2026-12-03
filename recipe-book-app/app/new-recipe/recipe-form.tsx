@@ -96,6 +96,7 @@ export default function RecipeForm() {
             type="text" 
             name="title" 
             id="title"
+            placeholder="e.g. Chocolate Chip Cookies"
           />
         </section>
         <section>
@@ -109,6 +110,7 @@ export default function RecipeForm() {
                 id={`tag-${index}`} 
                 value={tag}
                 onChange={(event) => updateTag(index, event.target.value)}
+                placeholder="e.g. Baking"
               />
               <button type="button" onClick={() => removeTag(index)}>
                   Remove
@@ -134,6 +136,7 @@ export default function RecipeForm() {
                 id={`ingredient-amount-${index}`} 
                 value={ingredient.amount}
                 onChange={(event) => updateIngredientAmount(index, event.target.value)}
+                placeholder="e.g. 0.5"
               />
 
               <label htmlFor={`ingredient-unit-${index}`}>Unit</label>
@@ -143,6 +146,7 @@ export default function RecipeForm() {
                 id={`ingredient-unit-${index}`} 
                 value={ingredient.unit}
                 onChange={(event) => updateIngredientUnit(index, event.target.value)}
+                placeholder="e.g. cups"
               />
 
               <label htmlFor={`ingredient-preparation-${index}`}>Preparation</label>
@@ -152,6 +156,7 @@ export default function RecipeForm() {
                 id={`ingredient-preparation-${index}`} 
                 value={ingredient.preparation}
                 onChange={(event) => updateIngredientPreparation(index, event.target.value)}
+                placeholder="e.g. melted"
               />
 
               <label htmlFor={`ingredient-name-${index}`}>Name</label>
@@ -161,6 +166,7 @@ export default function RecipeForm() {
                 id={`ingredient-name-${index}`} 
                 value={ingredient.name}
                 onChange={(event) => updateIngredientName(index, event.target.value)}
+                placeholder="e.g. butter"
               />
               <button type="button" onClick={() => removeIngredient(index)}>
                   Remove
@@ -183,6 +189,7 @@ export default function RecipeForm() {
                 id={`instruction-${index}`} 
                 value={instruction}
                 onChange={(event) => updateInstruction(index, event.target.value)}
+                placeholder="e.g. Preheat the oven to 350˚F (180˚C)."
               />
               <button type="button" onClick={() => removeInstruction(index)}>
                   Remove
@@ -210,6 +217,7 @@ export default function RecipeForm() {
             id="photoAlt"
             name="photoAlt"
             type="text"
+            placeholder="e.g. A plate full of chocolate chip cookies."
           />
         </section>
 
