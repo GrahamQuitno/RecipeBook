@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isOwner } from "../../../utils/auth0/is-owner";
 import { createSupabaseAdminClient } from "../../../utils/supabase/admin";
+import { after } from "next/server";
 
 export async function deleteRecipe(slug: string, _formData: FormData) {
   if (!(await isOwner())) {
@@ -35,18 +36,22 @@ export async function deleteRecipe(slug: string, _formData: FormData) {
     throw new Error(`Could not delete recipe: ${deleteError.message}`);
   }
 
-  if (recipe.photo_path) {
-    const { error: photoError } = await supabase.storage
-      .from("recipe-photos")
-      .remove([recipe.photo_path]);
-
-    if (photoError) {
-      // The recipe is deleted; this photo may need cleanup later.
-      console.error("Could not remove the recipe photo:", photoError);
-    }
-  }
-
   revalidatePath("/");
   revalidatePath(`/recipes/${slug}`);
+
+  if (recipe.photo_path) {
+    const photoPath = recipe.photo_path;
+
+    after(async () => {
+      const { error } = await supabase.storage
+        .from("recipe-photos")
+        .remove([photoPath]);
+
+      if (error) {
+        console.error("Could not remove the recipe photo:", error);
+      }
+    });
+  }
+
   redirect("/");
 }
