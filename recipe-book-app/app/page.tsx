@@ -24,7 +24,7 @@ export default async function Home() {
         <h1 className={styles.heading}>Recipes</h1>
         {isRecipeBookOwner && (
           <Link className={styles.createLink} href="/new-recipe">
-            Create
+            Create New Recipe
           </Link>
         )}
       </header>

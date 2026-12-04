@@ -6,6 +6,8 @@ import { getRecipeFromSupabase } from "../../data/supabase-recipes";
 import { auth0 } from "../../../utils/auth0/server";
 import { createSupabaseServerClient } from "../../../utils/supabase/server";
 import Image from "next/image";
+import { isOwner } from "../../../utils/auth0/is-owner";
+import DeleteRecipeForm from "./delete-recipe-form";
 
 export const instant = false;
 
@@ -35,6 +37,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
   // Get permissions from the authenticator
   const session = await auth0.getSession();
   const isSignedIn = Boolean(session?.user);
+  const isRecipeBookOwner = await isOwner();
 
   return (
     <main className={styles.page}>
@@ -43,6 +46,11 @@ export default async function RecipePage({ params }: RecipePageProps) {
           <Link prefetch={false} className={styles.backLink} href="/">← All recipes</Link>
           <p className={styles.eyebrow}>The Recipe Book</p>
           <h1 className={styles.title}>{currentRecipe.title}</h1>
+          {isRecipeBookOwner && (
+            <div className={styles.ownerActions}>
+              <DeleteRecipeForm slug={slug} title={currentRecipe.title} />
+            </div>
+          )}
           <ul className={styles.tags}>
             {currentRecipe.tags.map(tag => (
               <li className={styles.tag} key={tag}>{tag}</li>

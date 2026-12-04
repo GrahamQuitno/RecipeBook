@@ -154,3 +154,28 @@
 .recipePhoto {
   object-fit: cover;
 }
+
+.ownerActions {
+  margin: 1rem 0;
+}
+
+.deleteButton {
+  min-height: 2.75rem;
+  border: 1px solid var(--color-terracotta-dark);
+  border-radius: 100rem;
+  background: transparent;
+  padding: 0.65rem 1rem;
+  color: var(--color-terracotta-dark);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  background: rgb(var(--color-terracotta-rgb) / 8%);
+}
+
+.deleteButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
