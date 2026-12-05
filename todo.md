@@ -11,3 +11,4 @@
 - Change recipe cards on the home page. Right now it feels like a lot of the space is wasted on a wide recipe card. Perhaps a solution is to create more photo-dominated recipe cards, that are not limited to one per line.
 - Add the ability to edit recipes. Could be as simple as populating the new recipe form with a current recipe's data, and when you submit the form again it deletes the old recipe and replaces it with the new one from the form.
 - In the recipe creation form, you should be able to add new instructions and ingredients anywhere in the list, rather than appending tp the end every time. 
+- Allow for ingredients with no amount. Sometimes you don't have a set amount for something before you've started making it.

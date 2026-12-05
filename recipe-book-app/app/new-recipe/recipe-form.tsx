@@ -218,7 +218,6 @@ export default function RecipeForm() {
             <fieldset key={index}>
               <legend>Instruction {index + 1}</legend>
               <textarea
-                type="text"
                 name={`instruction-${index}`} 
                 id={`instruction-${index}`} 
                 value={instruction}
@@ -262,7 +261,6 @@ export default function RecipeForm() {
           <textarea
             id="photoAlt"
             name="photoAlt"
-            type="text"
             placeholder="e.g. A plate full of chocolate chip cookies."
           />
         </section>
