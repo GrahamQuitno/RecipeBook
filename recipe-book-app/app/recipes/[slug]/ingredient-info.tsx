@@ -9,7 +9,7 @@ type IngredientInfoProps = {
 
 export default function IngredientInfo({ currentRecipe }: IngredientInfoProps) {
   // Keeps track of how much to scale ingredients
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState("1");
 
   return (
     <>
@@ -20,7 +20,7 @@ export default function IngredientInfo({ currentRecipe }: IngredientInfoProps) {
           id="scaler"
           type="number"
           value={scale}
-          onChange={(event) => setScale(Number(event.target.value))}
+          onChange={(event) => setScale(event.target.value)}
         />
         <span className={styles.multiplier}>×</span>
       </div>
@@ -31,7 +31,14 @@ export default function IngredientInfo({ currentRecipe }: IngredientInfoProps) {
         </h2>
         <ul className={styles.ingredientList}>
           {currentRecipe.ingredients.map((ingredient) => (
-            <li key={ingredient.name}>{ingredientToString(ingredient, scale)}</li>
+            <li key={ingredient.name}>
+              {Number(scale) === 0 ? ( 
+                ingredientToString(ingredient, 1)
+              ) : (
+                ingredientToString(ingredient, Number(scale))
+              )
+              }
+            </li>
           ))}
         </ul>
       </section>

@@ -8,3 +8,6 @@
 - Change practices to work better at scale, with many many recipes. Current practices work fine because there's only a few recipes, but as more and more recipes get added, these methods will begin to slow down more than other methods.
 - Make the website loading faster. Since switching to the database, page loading has been taking longer because they wait to get back the call the the database first. Finding a way around this will probably involve streaming or caching.
 - Standardize CSS styles. Rather than recreating the same thing in multiple CSS style sheets, create shared elements that multiple style sheets can use (like for buttons).
+- Change recipe cards on the home page. Right now it feels like a lot of the space is wasted on a wide recipe card. Perhaps a solution is to create more photo-dominated recipe cards, that are not limited to one per line.
+- Add the ability to edit recipes. Could be as simple as populating the new recipe form with a current recipe's data, and when you submit the form again it deletes the old recipe and replaces it with the new one from the form.
+- In the recipe creation form, you should be able to add new instructions and ingredients anywhere in the list, rather than appending tp the end every time. 

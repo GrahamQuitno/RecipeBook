@@ -7,6 +7,13 @@ import { type Ingredient } from "../data/recipe-type";
 import { createRecipe } from "./action";
 import { useFormStatus } from "react-dom";
 
+type IngredientInput = {
+  amount: string;
+  unit: string;
+  preparation: string;
+  name: string;
+};
+
 function SubmitButton() {
   const { pending } = useFormStatus();
 
@@ -23,8 +30,8 @@ function SubmitButton() {
 
 export default function RecipeForm() {
   const [tags, setTags] = useState<string[]>([""]);
-  const [ingredients, setIngredients] = useState<Ingredient[]>([{
-    amount: 0,
+  const [ingredients, setIngredients] = useState<IngredientInput[]>([{
+    amount: "",
     unit: "",
     preparation: "",
     name: "",
@@ -36,7 +43,7 @@ export default function RecipeForm() {
   function clearForm() {
     formRef.current?.reset();
     setTags([""]);
-    setIngredients([{ amount: 0, unit: "", preparation: "", name: "" }]);
+    setIngredients([{ amount: "", unit: "", preparation: "", name: "" }]);
     setInstructions([""]);
   }
 
@@ -56,7 +63,7 @@ export default function RecipeForm() {
 
   function addIngredient() {
     setIngredients([...ingredients, {
-      amount: 0,
+      amount: "",
       unit: "",
       preparation: "",
       name: "",
@@ -69,7 +76,7 @@ export default function RecipeForm() {
   }
   function updateIngredientAmount(index: number, value: string) {
     const updated = [...ingredients];
-    updated[index] = { ...updated[index], amount: Number(value) };
+    updated[index] = { ...updated[index], amount: value };
     setIngredients(updated);
   }
   function updateIngredientUnit(index: number, value: string) {
@@ -100,6 +107,18 @@ export default function RecipeForm() {
     const updated = [...instructions];
     updated[index] = value;
     setInstructions(updated);
+  }
+
+  const MAX_PHOTO_SIZE = 800 * 1024; // 800 KB
+
+  const [photoSize, setPhotoSize] = useState<number | null>(null);
+  const [photoTooLarge, setPhotoTooLarge] = useState(false);
+
+  function handlePhotoChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0] ?? null;
+
+    setPhotoSize(file?.size ?? null);
+    setPhotoTooLarge(file !== null && file.size > MAX_PHOTO_SIZE);
   }
 
   return (
@@ -198,7 +217,7 @@ export default function RecipeForm() {
           {instructions.map((instruction, index) => (
             <fieldset key={index}>
               <legend>Instruction {index + 1}</legend>
-              <input
+              <textarea
                 type="text"
                 name={`instruction-${index}`} 
                 id={`instruction-${index}`} 
@@ -225,10 +244,22 @@ export default function RecipeForm() {
             name="photo"
             type="file"
             accept="image/jpeg,image/png,image/webp"
+            onChange={handlePhotoChange}
           />
 
+          <p>
+            Maximum file size: 800 KB.
+          </p>
+          {photoSize !== null && (
+            <p>{`Selected file: ${(photoSize / 1024).toFixed(1)} KB.`}</p>
+          )}
+
+          {photoTooLarge && (
+            <p className={styles.fileTooLarge}>This file is too large. Choose an image that is 800 KB or smaller.</p>
+          )}
+
           <label htmlFor="photoAlt">Photo description</label>
-          <input
+          <textarea
             id="photoAlt"
             name="photoAlt"
             type="text"
